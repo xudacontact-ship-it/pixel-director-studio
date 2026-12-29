@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Director Studio — AI Film Direction &amp; Interactive Web Prototypes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-accent selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tracking-widest uppercase" data-design-text-token="label-md">PIXEL DIRECTOR STUDIO</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg lg:gap-gutter-xl">
+          <div class="hidden md:flex items-center gap-gutter-xl">
+            <a href="#work" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Work</a>
+            <a href="#pricing" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Pricing</a>
+            <a href="#process" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Process</a>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            onclick="openBookingModal('General Production Sprint')"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span data-design-text-token="label-lg">Book a Sprint</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-section pb-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-4xl flex flex-col gap-gutter-lg">
+          <!-- COMPONENT: typography-label -->
+          <span
+            data-component-id="typography-label"
+            data-component-type="typography"
+            data-component-variant="label"
+            data-design-text-token="label-md"
+            class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-widest tabular-nums"
+          >48–72H FIXED-SCOPE PRODUCTION</span>
+
+          <!-- COMPONENT: typography-display -->
+          <h1
+            data-component-id="typography-display"
+            data-component-type="typography"
+            data-component-variant="display"
+            data-design-text-token="display-lg"
+            class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+          >Cinematic AI Shorts &amp; Interactive Web Prototypes in 48–72 Hours.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p
+            data-component-id="typography-body"
+            data-component-type="typography"
+            data-component-variant="body"
+            data-design-text-token="body-lg"
+            class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty"
+          >Fast, fixed-scope production for indie founders, SaaS teams, and modern brands—locked character consistency, native audio, and zero-key clickable demos.</p>
+
+          <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+            <!-- COMPONENT: button-primary -->
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              onclick="openBookingModal('Hero Sprint Inquiry')"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span data-design-text-token="label-lg">Book a Sprint · pixeldirector@muse.ai</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <a
+                href="https://youtube.com/@PixelDirectorStudio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change"
+                data-design-text-token="label-md"
+              >
+                <span>YouTube (@PixelDirectorStudio)</span>
+              </a>
+              <span class="font-label text-label-md text-light-outline dark:text-dark-outline" aria-hidden="true">·</span>
+              <a
+                href="https://x.com/Xvqldddf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change"
+                data-design-text-token="label-md"
+              >
+                <span>X (@Xvqldddf)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Work -->
+      <section id="work" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-section-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Featured Work</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">Selected AI-directed narrative shorts and interactive frontend prototypes shipped on fixed 48–72h sprints.</p>
+          </div>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tabular-nums" data-design-text-token="label-md">04 Selected Reels &amp; Prototypes</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- Work Card 1: Keep the Change -->
+          <!-- COMPONENT: card-action -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
+          >
+            <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+              <div class="relative aspect-video w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+                <img
+                  src="./assets/work-01-keep-the-change.jpg"
+                  alt="Dark cinema still from Keep the Change showing a moody late-night office desk lit by a warm tungsten lamp"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums" data-design-text-token="label-sm">35s · 9:16 Vertical Short</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Keep the Change</h3>
+              </header>
+
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Minimalist 9-word workplace twist short showcasing tight pacing, clean framing, and single-take emotional payoff.</p>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+              <!-- COMPONENT: button-with-icon -->
+              <button
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                type="button"
+                onclick="window.open('https://youtube.com/shorts/TDh3j0mbcbg', '_blank', 'noopener,noreferrer')"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Watch</span>
+              </button>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">1080p Master</span>
+            </footer>
+          </article>
+
+          <!-- Work Card 2: One Dollar Left -->
+          <!-- COMPONENT: card-action -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
+          >
+            <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+              <div class="relative aspect-video w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+                <img
+                  src="./assets/work-02-one-dollar-left.jpg"
+                  alt="Dark cinema still from One Dollar Left showing a quiet diner table with a single folded dollar bill under warm overhead light"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums" data-design-text-token="label-sm">38s · 9:16 Vertical Short</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">One Dollar Left</h3>
+              </header>
+
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Single-location suspense reversal with synchronized native English dialogue, sound design, and dark cinematic lighting.</p>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+              <!-- COMPONENT: button-with-icon -->
+              <button
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                type="button"
+                onclick="window.open('https://youtube.com/shorts/oFP_Jq_Eklo', '_blank', 'noopener,noreferrer')"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Watch</span>
+              </button>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Native EN Audio</span>
+            </footer>
+          </article>
+
+          <!-- Work Card 3: The Last Subway · EP01 -->
+          <!-- COMPONENT: card-action -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
+          >
+            <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+              <div class="relative aspect-video w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+                <img
+                  src="./assets/work-03-last-subway.jpg"
+                  alt="Dark cinema still from The Last Subway EP01 showing a lone passenger inside an empty midnight subway car"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums" data-design-text-token="label-sm">72s · 9:16 Sci-Fi Micro-Drama</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">The Last Subway · EP01</h3>
+              </header>
+
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Multi-shot character face-locking, visual continuity, and native English voiceover across a 72-second narrative arc.</p>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+              <!-- COMPONENT: button-with-icon -->
+              <button
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                type="button"
+                onclick="window.open('https://youtube.com/shorts/dKutV1ugnPs', '_blank', 'noopener,noreferrer')"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Watch</span>
+              </button>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Character Lock</span>
+            </footer>
+          </article>
+
+          <!-- Work Card 4: Open Agentic Storyboard Studio -->
+          <!-- COMPONENT: card-action -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
+          >
+            <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+              <div class="relative aspect-video w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+                <img
+                  src="./assets/work-04-agentic-studio.png"
+                  alt="Interface preview of Open Agentic Storyboard Studio showing three sequential storyboard frames on a dark timeline"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Interactive Web App</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Open Agentic Storyboard Studio</h3>
+              </header>
+
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Full frontend interactive workspace with zero-API-key replayable mode, 3-agent collaboration flow, and automated QC checks.</p>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <button
+                  data-component-id="button-with-icon"
+                  data-component-type="button"
+                  data-component-variant="with-icon"
+                  type="button"
+                  onclick="window.open('https://xudacontact-ship-it.github.io/pixel-director-agentic-web/', '_blank', 'noopener,noreferrer')"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                  <span data-design-text-token="label-lg">Live Demo</span>
+                </button>
+
+                <!-- COMPONENT: button-with-icon -->
+                <button
+                  data-component-id="button-with-icon"
+                  data-component-type="button"
+                  data-component-variant="with-icon"
+                  type="button"
+                  onclick="window.open('https://youtu.be/7_NWvxfmOW4', '_blank', 'noopener,noreferrer')"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg">83s Walkthrough</span>
+                </button>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Zero-Key Mode</span>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Transparent Sprint Pricing -->
+      <section id="pricing" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs mb-section-sm">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Transparent Sprint Pricing</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">Fixed-scope production tiers with clear turnaround windows and zero hidden retainers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Tier 1 -->
+          <!-- COMPONENT: card-pricing -->
+          <article
+            data-component-id="card-pricing"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Tier 1</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high tabular-nums" data-design-text-token="label-sm">48–72h</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">30–45s Cinematic AI Commercial / Concept Short</h3>
+              </header>
+
+              <div class="pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">$190 – $290</p>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">1080p MP4 no watermark, locked character &amp; style frames, native English VO &amp; SFX, 1 revision round.</p>
+            </div>
+
+            <footer class="pt-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                type="button"
+                onclick="openBookingModal('Tier 1: 30–45s Cinematic AI Commercial / Concept Short ($190 – $290)')"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span data-design-text-token="label-lg">Book Tier 1 Sprint</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Tier 2 -->
+          <!-- COMPONENT: card-pricing -->
+          <article
+            data-component-id="card-pricing"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-accent"
+          >
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Tier 2</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high tabular-nums" data-design-text-token="label-sm">48–72h</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Interactive Web / AI Prototype Sprint</h3>
+              </header>
+
+              <div class="pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">$250 – $450</p>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Hosted clickable demo (zero-API-key replay if needed), clean frontend source code, mobile-responsive, 1 revision round.</p>
+            </div>
+
+            <footer class="pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <button
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                onclick="openBookingModal('Tier 2: Interactive Web / AI Prototype Sprint ($250 – $450)')"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span data-design-text-token="label-lg">Book Tier 2 Sprint</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Tier 3 -->
+          <!-- COMPONENT: card-pricing -->
+          <article
+            data-component-id="card-pricing"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Tier 3</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high tabular-nums" data-design-text-token="label-sm">5–7 days</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">3-Part Vertical Launch Video Bundle</h3>
+              </header>
+
+              <div class="pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">$490 – $690</p>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Reusable character lock pack, 3× 30–45s 1080p vertical shorts, native audio, 1 revision round each.</p>
+            </div>
+
+            <footer class="pt-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                type="button"
+                onclick="openBookingModal('Tier 3: 3-Part Vertical Launch Video Bundle ($490 – $690)')"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span data-design-text-token="label-lg">Book Tier 3 Bundle</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- How We Work & Terms -->
+      <section id="process" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs mb-section-sm">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">How We Work &amp; Terms</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">Three clear checkpoints from initial 3-line brief to unlocked 1080p masters or frontend source.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch mb-gutter-xl">
+
+          <!-- Step 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Step 1</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Brief &amp; Free 1-Frame / Wireframe Check</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Send a 3-line brief to pixeldirector@muse.ai for a free 1-frame visual or wireframe check.</p>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Step 2</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">50% Non-Refundable Deposit &amp; Build</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Approved direction locks your slot via Gumroad or PayPal Invoice.</p>
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Step 3</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Watermarked Review &amp; Final Handoff</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Review via watermarked preview or hosted demo, submit 1 consolidated revision list, unlock 1080p files/source upon final 50% payment.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Compact Terms Bar -->
+        <div class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">gavel</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty tabular-nums" data-design-text-token="body-sm">
+            <strong class="text-light-on-surface dark:text-dark-on-surface font-bold">Scope &amp; Terms:</strong> Approved script/style locks before build. 1 consolidated revision round included (minor tweaks only); extra rounds $45 or $25/shot. All final digital deliverables are non-refundable once unlocked.
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer CTA -->
+      <footer class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl pb-section-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Ready to ship this week?</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">Email your 3-line brief to pixeldirector@muse.ai — replies within 24 hours.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-primary -->
+            <a
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              href="mailto:pixeldirector@muse.ai?subject=Sprint%20Brief%20%E2%80%94%20Pixel%20Director%20Studio"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span data-design-text-token="label-lg">Email pixeldirector@muse.ai</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">PIXEL DIRECTOR STUDIO</span>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="https://youtube.com/@PixelDirectorStudio" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">YouTube (@PixelDirectorStudio)</a>
+            <span class="font-label text-label-sm text-light-outline dark:text-dark-outline" aria-hidden="true">·</span>
+            <a href="https://x.com/Xvqldddf" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">X (@Xvqldddf)</a>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Screening / Demo Preview Modal -->
+  <div id="preview-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-surface/90 dark:bg-dark-surface/90">
+    <div role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="w-full max-w-3xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+      <div class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="preview-modal-meta" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm"></span>
+          <h3 id="preview-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md"></h3>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Close preview"
+          onclick="closePreviewModal()"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="aspect-video w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+          <img id="preview-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <p id="preview-modal-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sprint Booking Modal -->
+  <div id="booking-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-surface/90 dark:bg-dark-surface/90">
+    <div role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" class="w-full max-w-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+      <div class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">48–72H SPRINT INTAKE</span>
+          <h3 id="booking-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Book a Sprint</h3>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Close booking dialog"
+          onclick="closeBookingModal()"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <p id="booking-modal-tier" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md"></p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Send a 3-line brief to <strong class="text-light-on-surface dark:text-dark-on-surface">pixeldirector@muse.ai</strong> for a free 1-frame visual or wireframe check. Replies within 24 hours.</p>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a
+            id="booking-mailto-link"
+            href="mailto:pixeldirector@muse.ai"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90"
+          >
+            <span data-design-text-token="label-lg">Open Email Client</span>
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            onclick="copyStudioEmail()"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-accent"
+          >
+            <span id="copy-email-label" data-design-text-token="label-lg">Copy pixeldirector@muse.ai</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openPreviewModal(title, meta, imgSrc, desc) {
+      document.getElementById('preview-modal-title').textContent = title;
+      document.getElementById('preview-modal-meta').textContent = meta;
+      var img = document.getElementById('preview-modal-img');
+      img.src = imgSrc;
+      img.alt = title;
+      document.getElementById('preview-modal-desc').textContent = desc;
+      document.getElementById('preview-modal').removeAttribute('hidden');
+    }
+
+    function closePreviewModal() {
+      document.getElementById('preview-modal').setAttribute('hidden', '');
+    }
+
+    function openBookingModal(tierName) {
+      document.getElementById('booking-modal-tier').textContent = tierName;
+      document.getElementById('booking-mailto-link').href =
+        'mailto:pixeldirector@muse.ai?subject=' + encodeURIComponent('Sprint Brief — ' + tierName);
+      document.getElementById('copy-email-label').textContent = 'Copy pixeldirector@muse.ai';
+      document.getElementById('booking-modal').removeAttribute('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').setAttribute('hidden', '');
+    }
+
+    function copyStudioEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('pixeldirector@muse.ai').then(function () {
+          document.getElementById('copy-email-label').textContent = 'Copied pixeldirector@muse.ai';
+        }).catch(function () {});
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+        closeBookingModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
